@@ -50,9 +50,8 @@ class XxxQuestionsPage extends React.Component<
   componentDidMount() {
     this.readUrlQueryString(this.props.location.search);
     this.getQuestions();
-  }
-
-  componentWillMount() {
+    
+    // Set up history listener after component is mounted
     this.unlisten = this.props.history.listen(location => {
       this.readUrlQueryString(location.search);
       this.getQuestions();
@@ -104,7 +103,7 @@ class XxxQuestionsPage extends React.Component<
         response.json().then(data => {
           if (
             typeof data === "object" &&
-            data.hasOwnProperty("items") &&
+            Object.prototype.hasOwnProperty.call(data, "items") &&
             Array.isArray(data.items) &&
             data.items.length > 0
           ) {
