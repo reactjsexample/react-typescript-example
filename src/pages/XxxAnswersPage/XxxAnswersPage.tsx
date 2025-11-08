@@ -44,9 +44,8 @@ class XxxAnswersPage extends React.Component<
   componentDidMount() {
     this.getQuestionId();
     this.getQuestion();
-  }
-
-  componentWillMount() {
+    
+    // Set up history listener after component is mounted
     this.unlisten = this.props.history.listen(() => {
       console.log("url changed");
       this.getQuestionId();
@@ -62,7 +61,7 @@ class XxxAnswersPage extends React.Component<
     let id: string = "";
     let params: XxxAnswersPageSearchParams;
     params = this.props.match.params;
-    if (params.hasOwnProperty("id") && typeof params.id === "string") {
+    if (Object.prototype.hasOwnProperty.call(params, "id") && typeof params.id === "string") {
       this.questionId = params.id;
     }
     return id;
@@ -98,7 +97,7 @@ class XxxAnswersPage extends React.Component<
         response.json().then(data => {
           if (
             typeof data === "object" &&
-            data.hasOwnProperty("items") &&
+            Object.prototype.hasOwnProperty.call(data, "items") &&
             Array.isArray(data.items) &&
             data.items.length > 0
           ) {
@@ -138,7 +137,7 @@ class XxxAnswersPage extends React.Component<
         response.json().then(data => {
           if (
             typeof data === "object" &&
-            data.hasOwnProperty("items") &&
+            Object.prototype.hasOwnProperty.call(data, "items") &&
             Array.isArray(data.items) &&
             data.items.length > 0
           ) {
